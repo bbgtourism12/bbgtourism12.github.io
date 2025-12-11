@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBG TOURISM LLC | Premium Travel Arrangements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --secondary-color: #334155;
+            --accent-color: #0ea5e9;
+            --accent-hover: #0284c7;
+            --background-light: #f8fafc;
+            --surface-white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-radius-lg: 24px;
+            --border-radius-md: 16px;
+            --border-radius-sm: 8px;
+            --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 40px -10px rgba(0,0,0,0.12);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: 100px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--background-light);
+            border-color: rgba(0,0,0,0.2);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 20px 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--secondary-color);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: rgba(14, 165, 233, 0.1);
+            color: var(--accent-color);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-title {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            font-size: 20px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-image-wrapper {
+            margin-top: 60px;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            height: 500px;
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.5s ease;
+        }
+
+        .hero-image-wrapper:hover .hero-image {
+            transform: scale(1.05);
+        }
+
+        .about {
+            background-color: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 17px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            height: 450px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: var(--border-radius-md);
+            padding: 40px;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(0,0,0,0.04);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background-color: var(--background-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            font-size: 24px;
+        }
+
+        .service-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--primary-color);
+        }
+
+        .service-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            flex-grow: 1;
+        }
+
+        .advantages {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .advantages .section-title {
+            color: white;
+        }
+
+        .advantages .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .advantage-item {
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: var(--border-radius-md);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .advantage-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .advantage-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .advantage-desc {
+            font-size: 16px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .process-wrapper {
+            position: relative;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #e2e8f0;
+            z-index: 0;
+        }
+
+        .step-item {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .step-circle {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border: 2px solid var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 32px;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-color);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .step-item:hover .step-circle {
+            background-color: var(--accent-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        .step-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .cta-section {
+            background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=2021&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .cta-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+
+        .cta-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .cta-text {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        footer {
+            background-color: white;
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            max-width: 300px;
+        }
+
+        .footer-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--primary-color);
+        }
+
+        .info-item {
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            font-size: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-container {
+            background-color: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--primary-color);
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        .modal-subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius-sm);
+            font-family: inherit;
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .form-submit:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .success-modal {
+            text-align: center;
+            display: none;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #dcfce7;
+            color: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 24px;
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .success-message {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 48px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-image {
+                height: 350px;
+            }
+            .advantages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process-steps::before {
+                display: none;
+            }
+            .process-steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .step-circle {
+                margin-bottom: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 60px 0;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                padding-top: 120px;
+            }
+            .hero-title {
+                font-size: 36px;
+            }
+            .hero-description {
+                font-size: 16px;
+            }
+            .hero-image-wrapper {
+                height: 300px;
+            }
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">BBG Tourism</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#process" class="nav-link">Process</a></li>
+                </ul>
+            </nav>
+            <button class="btn btn-primary open-modal-btn">Inquire Now</button>
+        </div>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-label">Elevated Travel Management</span>
+                <h1 class="hero-title">Curating Unforgettable Journeys Designed for You</h1>
+                <p class="hero-description">Experience the world with seamless travel planning specifically tailored to your unique desires and professional requirements.</p>
+                <div style="display: flex; gap: 16px; justify-content: center;">
+                    <button class="btn btn-primary open-modal-btn">Start Planning</button>
+                    <a href="#services" class="btn btn-secondary">Explore Services</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Scenic mountain lake landscape" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Who We Are</h2>
+                <p class="section-subtitle">Dedicated to excellence in every mile of your journey.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80" alt="Team planning travel">
+                </div>
+                <div class="about-text">
+                    <p>At BBG TOURISM LLC, we believe that travel is more than just moving from place to place; it is about the stories you create along the way. Based in the heart of Orlando, Florida, we specialize in crafting bespoke travel experiences that cater to discerning travelers worldwide. Our team of dedicated experts meticulously plans every detail, ensuring your journey is completely seamless and stress-free.</p>
+                    <p>We leverage deep industry connections to secure exclusive reservations and amenities that are often out of reach for the general public. Whether you are seeking a relaxing family getaway, a complex corporate retreat, or an adventurous solo expedition, we transform your vision into reality. We handle the logistics so you can focus entirely on making memories.</p>
+                    <button class="btn btn-secondary open-modal-btn" style="margin-top: 20px;">Contact Our Team</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Expertise</h2>
+                <p class="section-subtitle">Comprehensive solutions for modern travelers.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🗺️</div>
+                    <h3 class="service-title">Bespoke Itinerary Curation</h3>
+                    <p class="service-desc">We do not just book flights; we design daily flows tailored to your pace. Every stop, restaurant, and activity is intentionally selected to match your specific interests. Experience a journey that feels uniquely yours from start to finish.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">hz</div>
+                    <h3 class="service-title">Luxury Accommodation</h3>
+                    <p class="service-desc">Gain access to a curated portfolio of luxury hotels, private villas, and boutique resorts globally. We ensure your stay is as memorable as the destination itself, often securing room upgrades and special amenities for our clients. Comfort is our priority.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✈️</div>
+                    <h3 class="service-title">Corporate Travel Logistics</h3>
+                    <p class="service-desc">From private transfers to complex multi-city connections, we handle the movement of your team with precision. Enjoy a hassle-free experience with our reliable transportation partners and 24/7 support during business trips. We value your time and efficiency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages" class="section-padding advantages">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose BBG Tourism</h2>
+                <p class="section-subtitle">The standard of service you deserve.</p>
+            </div>
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <div class="advantage-number">01</div>
+                    <h3 class="advantage-title">Local Expertise, Global Reach</h3>
+                    <p class="advantage-desc">While we are based in Orlando, our network spans across continents, giving you local insights no matter where you go.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-number">02</div>
+                    <h3 class="advantage-title">Unwavering Support</h3>
+                    <p class="advantage-desc">Travel can be unpredictable. Our digital support team is available around the clock to assist with any changes or emergencies.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-number">03</div>
+                    <h3 class="advantage-title">Exclusive Access</h3>
+                    <p class="advantage-desc">We unlock doors to experiences and reservations that are not available on standard booking engines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How We Work</h2>
+                <p class="section-subtitle">A simple path to your next adventure.</p>
+            </div>
+            <div class="process-wrapper">
+                <div class="process-steps">
+                    <div class="step-item">
+                        <div class="step-circle">1</div>
+                        <h3 class="step-title">Consultation</h3>
+                        <p class="step-desc">We start with a conversation to understand your preferences, budget, and travel goals.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-circle">2</div>
+                        <h3 class="step-title">Design & Booking</h3>
+                        <p class="step-desc">Our specialists craft a detailed proposal. Once approved, we secure all reservations.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-circle">3</div>
+                        <h3 class="step-title">Departure & Support</h3>
+                        <p class="step-desc">Receive your digital itinerary and travel with confidence knowing we are watching over you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-overlay"></div>
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Explore?</h2>
+            <p class="cta-text">Let us handle the details while you look forward to the journey.</p>
+            <button class="btn btn-primary open-modal-btn">Start Your Reservation</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>BBG TOURISM LLC</h3>
+                    <p>Travel Arrangement and Reservation Services defined by quality, reliability, and personal attention.</p>
+                </div>
+                <div class="footer-info">
+                    <h4>Contact Us</h4>
+                    <div class="info-item">
+                        <span>📧</span>
+                        <span>main@bbgtourism.pro</span>
+                    </div>
+                    <div class="info-item">
+                        <span>📍</span>
+                        <span>6807 Edgeworth Dr, 32819 Orlando, FL</span>
+                    </div>
+                </div>
+                <div class="footer-info">
+                    <h4>Legal</h4>
+                    <ul style="color: var(--text-muted); font-size: 14px;">
+                        <li style="margin-bottom: 8px;">Privacy Policy</li>
+                        <li style="margin-bottom: 8px;">Terms of Service</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2024 BBG TOURISM LLC. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div id="contactModal" class="modal-overlay">
+        <div class="modal-container">
+            <button class="modal-close" id="closeModal">&times;</button>
+            
+            <div id="formContainer">
+                <h2 class="modal-title">Plan Your Trip</h2>
+                <p class="modal-subtitle">Fill out the form below and an agent will reach out via email.</p>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" id="name" class="form-input" placeholder="John Doe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" class="form-input" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">Travel Details / Request</label>
+                        <textarea id="message" class="form-textarea" placeholder="Tell us about your destination, dates, and preferences..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit">Send Request</button>
+                </form>
+            </div>
+
+            <div id="successMessage" class="success-modal">
+                <div class="success-icon">✓</div>
+                <h3 class="success-title">Request Sent!</h3>
+                <p class="success-message">Thank you for contacting BBG TOURISM LLC. We have received your details and will reply to your email shortly.</p>
+                <button class="btn btn-secondary" id="closeSuccess">Close</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('contactModal');
+            const openBtns = document.querySelectorAll('.open-modal-btn');
+            const closeBtn = document.getElementById('closeModal');
+            const contactForm = document.getElementById('contactForm');
+            const formContainer = document.getElementById('formContainer');
+            const successMessage = document.getElementById('successMessage');
+            const closeSuccessBtn = document.getElementById('closeSuccess');
+
+            const openModal = () => {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; 
+            };
+
+            const closeModal = () => {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                setTimeout(() => {
+                    formContainer.style.display = 'block';
+                    successMessage.style.display = 'none';
+                    contactForm.reset();
+                }, 300);
+            };
+
+            openBtns.forEach(btn => {
+                btn.addEventListener('click', openModal);
+            });
+
+            closeBtn.addEventListener('click', closeModal);
+            closeSuccessBtn.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const btn = contactForm.querySelector('button[type="submit"]');
+                const originalText = btn.innerText;
+                btn.innerText = 'Sending...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    formContainer.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
